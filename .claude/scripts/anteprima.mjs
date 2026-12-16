@@ -30,6 +30,7 @@ const dispositivi = [
 // ultima istanza, nel Chrome installato a mano.
 const candidati = [
   ['/opt/pw-browsers', (d) => `/opt/pw-browsers/${d}/chrome-linux/chrome`],
+  ['/opt/pw-browsers', (d) => `/opt/pw-browsers/${d}/chrome-linux64/chrome`],
   [`${process.env.HOME}/Library/Caches/ms-playwright`, (d) =>
     `${process.env.HOME}/Library/Caches/ms-playwright/${d}/chrome-mac/Chromium.app/Contents/MacOS/Chromium`],
 ]
