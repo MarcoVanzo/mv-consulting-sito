@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       pulizia_totale:
-        description: "Rimuove dal server i file che il repository non ha (tranne ERP/ e config-smtp.php). Usare solo dopo aver fatto il backup."
+        description: "Rimuove dal server i file che il repository non ha (tranne ERP/, config-smtp.php e config-consenso.php). Usare solo dopo aver fatto il backup."
         type: boolean
         default: false
 
@@ -103,6 +103,39 @@ jobs:
                   }
                   echo "credenziali pronte per ", $c["utente"], "\n";'
 
+      # Registro delle scelte sui cookie (consenso.php): credenziali del database
+      # dai secret, come per la posta. Finché i secret non ci sono il passo non
+      # scrive niente: il banner funziona lo stesso, manca solo la prova del
+      # consenso lato server (consenso.php risponde 500 e il modulo lo ignora).
+      - name: Prepara le credenziali del registro dei consensi
+        env:
+          CONSENSO_DB_DSN: ${{ secrets.CONSENSO_DB_DSN }}
+          CONSENSO_DB_UTENTE: ${{ secrets.CONSENSO_DB_UTENTE }}
+          CONSENSO_DB_PASSWORD: ${{ secrets.CONSENSO_DB_PASSWORD }}
+          CONSENSO_SALE: ${{ secrets.CONSENSO_SALE }}
+          # Facoltativo, variabile e non secret: header con l'IP reale se il proxy di Aruba non lo mette in REMOTE_ADDR.
+          CONSENSO_INTESTAZIONE_IP: ${{ vars.CONSENSO_INTESTAZIONE_IP }}
+        run: |
+          if [ -z "$CONSENSO_DB_DSN" ]; then
+            echo "::warning::secret CONSENSO_DB_* assenti: registro dei consensi non configurato"
+            exit 0
+          fi
+          case "$CONSENSO_DB_DSN" in
+            *charset=utf8mb4*) ;;
+            *) echo "::error::CONSENSO_DB_DSN deve contenere charset=utf8mb4"; exit 1 ;;
+          esac
+          php -r '
+            $c = [
+              "dsn" => getenv("CONSENSO_DB_DSN"), "utente" => getenv("CONSENSO_DB_UTENTE"),
+              "password" => getenv("CONSENSO_DB_PASSWORD"), "sale" => getenv("CONSENSO_SALE") ?: bin2hex(random_bytes(16)),
+              "siti" => ["www.mv-consulting.it"], "origini" => ["https://www.mv-consulting.it"],
+              "limite_ora" => 300, "conservazione_mesi" => 24,
+              "intestazione_ip" => getenv("CONSENSO_INTESTAZIONE_IP") ?: "",
+            ];
+            echo "<?php\n// Scritto dal deploy dai secret CONSENSO_*: non modificarlo sul server.\nreturn ", var_export($c, true), ";\n";
+          ' > config-consenso.php
+          php -l config-consenso.php
+
       # Si usa lftp e non un'action pronta: il server FTP di Aruba rifiuta i
       # percorsi assoluti che FTP-Deploy-Action usa per creare le sottocartelle
       # ("550 Can't change directory to /assets"). lftp lavora in modo relativo
@@ -120,7 +153,7 @@ jobs:
       # restano quelli che si modificano a mano.
       - name: Versiona i riferimenti a CSS e JS
         run: |
-          for asset in assets/css/style.css assets/js/main.js; do
+          for asset in assets/css/style.css assets/js/main.js assets/js/consenso.min.js assets/consenso.json; do
             v=$(sha256sum "$asset" | cut -c1-8)
             grep -rl "/$asset" --include='*.html' --include='*.php' . \
               | xargs -r sed -i "s#/$asset\([\"']\)#/$asset?v=$v\1#g"
@@ -177,6 +210,8 @@ jobs:
                 --exclude '^ERP/' \
                 --exclude '^\.well-known/' \
                 --exclude '^config-smtp\.php$' \
+                --exclude '^config-consenso\.php$' \
+                --exclude '^consenso_limiti/' \
                 --exclude .claude/ \
                 --exclude .anteprima/ \
                 --exclude tools/ \
@@ -227,6 +262,23 @@ jobs:
             || { echo "::error::config-smtp.php non è arrivato intero sul server"; exit 1; }
           rm -f /tmp/config-smtp.verifica
           echo "config-smtp.php caricato su canale cifrato"
+
+          # stesso trattamento per le credenziali del registro dei consensi, se ci sono
+          if [ -f config-consenso.php ]; then
+            lftp -c "
+              set cmd:trace off; set ftp:ssl-allow true; set ftp:ssl-force true;
+              set ftp:ssl-protect-data true; set ssl:verify-certificate no;
+              set net:max-retries 3; set net:timeout 20; set xfer:clobber on;
+              open -u '$FTP_USER' --env-password '$FTP_HOST';
+              cd '$FTP_DIR';
+              put config-consenso.php;
+              get config-consenso.php -o /tmp/config-consenso.verifica;
+            "
+            cmp -s config-consenso.php /tmp/config-consenso.verifica \
+              || { echo "::error::config-consenso.php non è arrivato intero sul server"; exit 1; }
+            rm -f /tmp/config-consenso.verifica
+            echo "config-consenso.php caricato su canale cifrato"
+          fi
 
       # Il vecchio sito WordPress ha lasciato sul server le cartelle delle sue
       # pagine. Dove dentro c'è un index, quello vince sui redirect di
@@ -307,6 +359,20 @@ jobs:
           grep -q "Non esistono cose facili" /tmp/home.html \
             || { echo "::error::la home risponde ma non serve il sito nuovo"; exit 1; }
 
+          # Registro dei consensi: il preflight risponde 204 solo se consenso.php
+          # legge la configurazione (non scrive righe). Credenziali e contatori
+          # non devono essere raggiungibili dal web.
+          if [ -f config-consenso.php ]; then
+            c=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' -X OPTIONS -H 'Origin: https://www.mv-consulting.it' "https://www.mv-consulting.it/consenso.php?deploy=${GITHUB_RUN_ID}")
+            echo "consenso.php OPTIONS -> $c"
+            [ "$c" = "204" ] || { echo "::error::consenso.php risponde $c al preflight: configurazione non letta"; exit 1; }
+          fi
+          for p in /config-consenso.php /consenso_limiti/; do
+            c=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' "https://www.mv-consulting.it$p")
+            echo "$p -> $c"
+            case "$c" in 403|404) ;; *) echo "::error::$p risponde $c: deve essere irraggiungibile"; exit 1 ;; esac
+          done
+
           for p in /assets/css/style.css /assets/js/main.js /privacy-policy.html; do
             c=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' "https://www.mv-consulting.it$p")
             echo "$p -> $c"
@@ -337,7 +403,7 @@ jobs:
           # `find` e non `assets/img/*`: il glob prendeva anche la sottocartella
           # progetti/ e sha256sum falliva su una directory. Dentro anche i font.
           esito=0
-          for f in index.html privacy-policy.html 404.html assets/css/style.css assets/js/main.js $(find assets/img assets/fonts -type f | sort); do
+          for f in index.html privacy-policy.html 404.html assets/css/style.css assets/js/main.js assets/js/consenso.min.js assets/consenso.json consenso.php $(find assets/img assets/fonts -type f | sort); do
             confronta "$f" || esito=1
           done
           [ "$esito" -eq 0 ] || exit 1
