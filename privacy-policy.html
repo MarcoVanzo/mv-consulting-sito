@@ -3,43 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Consenso cookie: deve restare il primo script della pagina, blocca gli altri finché non c'è il consenso -->
-<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="abf0bc57-ae54-458d-bb39-ae97f9323b72" data-blockingmode="auto" type="text/javascript"></script>
-<!-- Google Analytics 4: statistiche. Marcato come Meta e LinkedIn, non affidato al solo auto-blocking (perché, nel README). -->
-<script type="text/plain" data-cookieconsent="statistics" async src="https://www.googletagmanager.com/gtag/js?id=G-XJX17YKC6D"></script>
-<script type="text/plain" data-cookieconsent="statistics">
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XJX17YKC6D');
-</script>
-<!-- Pixel di Meta: marketing, parte solo con il consenso -->
-<script type="text/plain" data-cookieconsent="marketing">
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2091002778460176');
-fbq('track', 'PageView');
-</script>
-<!-- Insight Tag di LinkedIn: marketing, parte solo con il consenso -->
-<script type="text/plain" data-cookieconsent="marketing">
-_linkedin_partner_id = "9453514";
-window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-(function(l) {
-if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
-window.lintrk.q=[]}
-var s = document.getElementsByTagName("script")[0];
-var b = document.createElement("script");
-b.type = "text/javascript";b.async = true;
-b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
-</script>
+<!-- Consenso cookie: modulo interno (github.com/MarcoVanzo/plugin-cookie), configurato in /assets/consenso.json.
+     Carica Google Analytics, il pixel di Meta e l'Insight Tag di LinkedIn solo dopo il consenso della categoria. -->
+<script src="/assets/js/consenso.min.js" data-config="/assets/consenso.json"></script>
 <title>Privacy e Cookie Policy - MV Consulting</title>
 <meta name="description" content="Come MV Consulting tratta i dati personali di chi visita mv-consulting.it e di chi scrive dal modulo di contatto: quali cookie usiamo, con quale base giuridica e come revocare il consenso.">
 <link rel="canonical" href="https://www.mv-consulting.it/privacy-policy.html">
@@ -76,8 +42,8 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
     <p class="lede">Come trattiamo i dati personali di chi visita <b>mv-consulting.it</b> e di chi ci scrive dal modulo di contatto. Informativa resa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 e del D.lgs. 196/2003 come modificato dal D.lgs. 101/2018.</p>
     <p class="doc-meta">
       <span>Titolare del trattamento: <b>MV Consulting S.r.l.</b></span>
-      <span>Versione <b>2.2</b></span>
-      <span>In vigore dal <b>5 agosto 2026</b></span>
+      <span>Versione <b>2.3</b></span>
+      <span>In vigore dal <b>[DATA DA DEFINIRE]</b></span>
     </p>
   </div>
 
@@ -150,7 +116,12 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
               <tr>
                 <td><b>Capire come viene usato il sito</b><br>Statistiche aggregate su pagine viste, provenienza e dispositivi, tramite Google Analytics 4.</td>
                 <td><b>Vostro consenso</b>, prestato dal banner — art. 6, par. 1, lett. a del Regolamento e art. 122 del D.lgs. 196/2003. Potete revocarlo in ogni momento e senza conseguenze, dal pulsante in basso a sinistra di ogni pagina.</td>
-                <td>Dati di dettaglio associati all'identificativo: <b>14 mesi</b> dalla visita, poi cancellati da Google. I rapporti aggregati, che non permettono di risalire a una persona, restano disponibili senza limite. Il cookie di consenso di Cookiebot dura <b>12 mesi</b>.</td>
+                <td>Dati di dettaglio associati all'identificativo: <b>14 mesi</b> dalla visita, poi cancellati da Google. I rapporti aggregati, che non permettono di risalire a una persona, restano disponibili senza limite. Il cookie tecnico che ricorda la vostra scelta dura <b>6 mesi</b>.</td>
+              </tr>
+              <tr>
+                <td><b>Dimostrare la scelta sui cookie</b><br>Registrazione di data e ora, versione dell'informativa, categorie scelte e identificativo casuale del browser, a ogni scelta fatta nel banner.</td>
+                <td>Obbligo di poter dimostrare il consenso — art. 7, par. 1 e art. 5, par. 2 del Regolamento — e legittimo interesse a difendersi da contestazioni — art. 6, par. 1, lett. c e f.</td>
+                <td><b>24 mesi</b> dalla registrazione, poi cancellazione automatica. Non contiene indirizzo IP né altri dati che vi identifichino.</td>
               </tr>
               <tr>
                 <td><b>Farci conoscere e misurare gli annunci</b><br>Pixel di Meta e Insight Tag di LinkedIn: quante persone arrivate da un annuncio ci scrivono davvero, e riproposizione dell'annuncio a chi ha già visitato il sito.</td>
@@ -177,52 +148,20 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
         <h2>Cookie e tracciamento</h2>
         <div class="doc-note warm">
           <h3>Come funziona il banner</h3>
-          <p>Alla prima visita compare in basso una barra con tre scelte alla pari: <b>Accetta tutti</b>, <b>Accetta selezionati</b> e <b>Rifiuta</b>. Statistica e marketing sono due caselle separate e potete accettarne una sola. Finché non scegliete, <b>nessun cookie di statistica o di marketing viene installato</b>: Google Analytics, il pixel di Meta e l'Insight Tag di LinkedIn restano fermi perché Cookiebot ne blocca il caricamento, e il blocco è tecnico, non una promessa. Chiudere il banner senza scegliere equivale a rifiutare. Rifiutare non limita in alcun modo l'uso del sito.</p>
+          <p>Alla prima visita compare in basso un riquadro con due pulsanti alla pari, <b>Rifiuta</b> e <b>Accetta</b>, e la voce <b>Personalizza</b> per scegliere categoria per categoria. Statistica e marketing sono due caselle separate, nessuna già spuntata, e potete accettarne una sola. Finché non scegliete, <b>nessun cookie di statistica o di marketing viene installato</b>: Google Analytics, il pixel di Meta e l'Insight Tag di LinkedIn non vengono nemmeno scaricati, perché è il modulo del consenso a caricarli solo dopo la vostra scelta, e il blocco è tecnico, non una promessa. Chiudere il riquadro con la <b>X</b> senza scegliere equivale a rifiutare. Rifiutare non limita in alcun modo l'uso del sito.</p>
         </div>
-        <p>Il consenso lo raccoglie e lo conserva <b>Cookiebot</b> (Usercentrics A/S), che ne tiene una prova con data e ora, come chiedono le Linee guida del Garante del 10 giugno 2021.</p>
+        <p>Il banner è un modulo nostro, che gira sul nostro sito senza servizi esterni. A prova della scelta, come chiedono le Linee guida del Garante del 10 giugno 2021, registriamo su un archivio del nostro hosting <b>data e ora, versione di questa informativa, categorie scelte e un identificativo casuale</b> generato dal browser: non registriamo l'indirizzo IP né altri dati che vi identifichino. Le registrazioni sono conservate per <b>24 mesi</b> e poi cancellate in automatico. L'identificativo della vostra scelta è riportato in fondo a questa sezione.</p>
         <h3>Quali cookie usiamo</h3>
-        <div class="doc-table">
-          <table>
-            <thead>
-              <tr><th scope="col">Cookie</th><th scope="col">Chi lo installa</th><th scope="col">A che cosa serve</th><th scope="col">Durata</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><b>CookieConsent</b></td>
-                <td>Cookiebot — cookie tecnico</td>
-                <td>Ricorda che cosa avete scelto nel banner, così non ve lo richiediamo a ogni pagina.</td>
-                <td>12 mesi</td>
-              </tr>
-              <tr>
-                <td><b>_ga</b></td>
-                <td>Google Analytics — statistica, <b>solo con consenso</b></td>
-                <td>Assegna al browser un identificativo casuale per distinguere una visita nuova da una di ritorno.</td>
-                <td>2 anni</td>
-              </tr>
-              <tr>
-                <td><b>_ga_XJX17YKC6D</b></td>
-                <td>Google Analytics — statistica, <b>solo con consenso</b></td>
-                <td>Tiene lo stato della sessione in corso per questa proprietà di misurazione.</td>
-                <td>2 anni</td>
-              </tr>
-              <tr>
-                <td><b>_fbp</b></td>
-                <td>Meta — marketing, <b>solo con consenso</b></td>
-                <td>Assegna al browser un identificativo che permette a Meta di collegare la visita a un annuncio o a un post.</td>
-                <td>3 mesi</td>
-              </tr>
-              <tr>
-                <td><b>bcookie</b>, <b>lidc</b>, <b>li_sugr</b>, <b>UserMatchHistory</b>, <b>AnalyticsSyncHistory</b></td>
-                <td>LinkedIn — marketing, <b>solo con consenso</b></td>
-                <td>Riconoscono il browser e lo mettono in relazione con un eventuale account LinkedIn, per misurare gli annunci e non mostrare lo stesso due volte alla stessa persona.</td>
-                <td>da 1 giorno a 12 mesi, secondo il cookie</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- Tabella generata dalla stessa configurazione del banner (/assets/consenso.json): elenco e banner non possono divergere. -->
+        <div class="consenso-tabelle" data-consenso-tabella="tabelle">
+          <noscript><p>L'elenco dei cookie è generato dal modulo del consenso e richiede JavaScript. Senza JavaScript il sito non installa alcun cookie di statistica o di marketing: restano solo quelli tecnici.</p></noscript>
         </div>
-        <p>L'elenco completo e sempre aggiornato, generato dalla scansione automatica del sito, è quello che trovate sotto <b>Mostra dettagli</b> nel banner: se una durata indicata qui e una indicata lì non coincidono, fa fede quella del banner, che è letta dai cookie veri. Non ci sono pulsanti social, mappe o video incorporati, né caratteri tipografici caricati da server esterni. I soli domini terzi contattati sono quelli di Cookiebot, Google Analytics, Meta e LinkedIn, e una <i>Content-Security-Policy</i> impostata sul server blocca tutti gli altri. I pixel di Meta e LinkedIn sono strumenti pubblicitari a tutti gli effetti: per questo stanno in una categoria a sé, restano fermi finché non li accettate e si spengono se revocate il consenso.</p>
+        <p>La tabella qui sopra e il pannello <b>Personalizza</b> del banner nascono dallo stesso file di configurazione: quello che leggete qui è esattamente quello che il banner vi chiede di accettare. Non ci sono pulsanti social, mappe o video incorporati, né caratteri tipografici caricati da server esterni. I soli domini terzi contattati, e solo dopo il consenso, sono quelli di Google Analytics, Meta e LinkedIn, e una <i>Content-Security-Policy</i> impostata sul server blocca tutti gli altri. I pixel di Meta e LinkedIn sono strumenti pubblicitari a tutti gli effetti: per questo stanno in una categoria a sé, restano fermi finché non li accettate e si spengono se revocate il consenso.</p>
         <h3>Cambiare idea</h3>
-        <p>La scelta si può modificare o revocare in qualsiasi momento, con la stessa facilità con cui è stata data: cliccate l'<b>icona del consenso in basso a sinistra</b>, presente su ogni pagina, e riaprite il pannello per attivare o disattivare statistica e marketing, una per una. La revoca vale da quel momento in poi e non rende illecito quanto raccolto prima; da lì in avanti i pixel non vengono più caricati, ma i cookie già scritti restano nel browser finché non scadono o non li cancellate voi. In alternativa potete cancellarli dalle impostazioni del browser, che permette anche di bloccarli in via generale.</p>
+        <p>La scelta si può modificare o revocare in qualsiasi momento, con la stessa facilità con cui è stata data: cliccate <b>Rivedi le tue scelte sui cookie</b> in fondo a ogni pagina, oppure l'<b>icona del consenso in basso a sinistra</b>, e attivate o disattivate statistica e marketing, una per una. La revoca vale da quel momento in poi e non rende illecito quanto raccolto prima: la pagina si ricarica senza gli strumenti revocati e il modulo cancella i loro cookie scritti sul nostro dominio (<b>_ga</b>, <b>_ga_…</b>, <b>_fbp</b>). I cookie che LinkedIn scrive sul proprio dominio non possono essere cancellati da noi: restano nel browser finché non scadono o non li cancellate voi dalle impostazioni del browser, che permette anche di bloccarli in via generale.</p>
+        <p>La scelta, compreso il rifiuto, viene ricordata per <b>6 mesi</b>: prima di allora non ve la richiediamo, salvo che cambino gli strumenti usati.</p>
+        <p>Identificativo della vostra scelta: <code data-consenso-id>—</code></p>
+        <p><button type="button" class="linkish" data-consenso-apri>Rivedi le tue scelte sui cookie</button></p>
         <p>Il browser può conservare in <b>cache</b> le pagine e le immagini già scaricate: è un meccanismo del browser stesso, non un identificatore, e potete svuotarlo in ogni momento dalle impostazioni.</p>
         <h3>Link verso altri siti</h3>
         <p>Nel sito trovate collegamenti verso pagine esterne, come i siti dei progetti che raccontiamo o la nostra pagina Facebook. Sono link ordinari, non pulsanti sociali: si attivano solo se li cliccate e di per sé non trasmettono nulla finché restate qui — quello che parla con Meta e con LinkedIn è il pixel, e solo se lo avete accettato. Una volta arrivati su quei siti valgono però le loro informative, sulle quali non abbiamo alcun controllo.</p>
@@ -238,8 +177,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
         <h2>Chi altro vede i dati</h2>
         <p>I dati non vengono diffusi, venduti o ceduti a nessuno. Possono venirne a conoscenza, per la parte strettamente necessaria al loro lavoro:</p>
         <ul>
-          <li><b>Aruba S.p.A.</b> — fornitore dell'hosting del sito e del servizio di posta elettronica, nominato responsabile del trattamento ai sensi dell'articolo 28 del Regolamento; i server utilizzati si trovano nell'Unione europea.</li>
-          <li><b>Usercentrics A/S</b> (Cookiebot, Havnegade 39, 1058 Copenaghen, Danimarca) — gestisce il banner e conserva la prova del consenso, nominata responsabile del trattamento ai sensi dell'articolo 28 del Regolamento; i dati restano nell'Unione europea.</li>
+          <li><b>Aruba S.p.A.</b> — fornitore dell'hosting del sito, dell'archivio delle scelte sui cookie e del servizio di posta elettronica, nominato responsabile del trattamento ai sensi dell'articolo 28 del Regolamento; i server utilizzati si trovano nell'Unione europea.</li>
           <li><b>Google Ireland Limited</b> (Gordon House, Barrow Street, Dublino 4, Irlanda) — fornisce Google Analytics 4, nominata responsabile del trattamento ai sensi dell'articolo 28; riceve i dati di statistica <b>solo se avete acconsentito</b>. Si avvale a sua volta di Google LLC (Stati Uniti) come sub-responsabile.</li>
           <li><b>Meta Platforms Ireland Limited</b> (Merrion Road, Dublino 4, Irlanda) — riceve i dati del pixel <b>solo se avete accettato i cookie di marketing</b>. Per la raccolta e la trasmissione di quei dati Meta e MV Consulting sono <b>contitolari</b> ai sensi dell'articolo 26 del Regolamento, secondo l'accordo predisposto da Meta; per i trattamenti successivi Meta agisce come titolare autonomo, in base alla propria <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">informativa</a>.</li>
           <li><b>LinkedIn Ireland Unlimited Company</b> (Wilton Plaza, Wilton Place, Dublino 2, Irlanda) — riceve i dati dell'Insight Tag <b>solo se avete accettato i cookie di marketing</b>. Anche qui c'è <b>contitolarità</b> ai sensi dell'articolo 26 per la fase di raccolta e trasmissione, mentre per il resto LinkedIn è titolare autonomo, in base alla propria <a href="https://it.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener">informativa</a>.</li>
@@ -252,14 +190,14 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
 
       <section id="trasferimenti">
         <h2>Trasferimenti fuori dall'Unione europea</h2>
-        <p>I dati del modulo di contatto, i log del server e i dati di consenso raccolti da Cookiebot restano nello <b>Spazio economico europeo</b>.</p>
+        <p>I dati del modulo di contatto, i log del server e le registrazioni delle scelte sui cookie restano nello <b>Spazio economico europeo</b>.</p>
         <p>I dati di statistica raccolti da <b>Google Analytics</b> — quindi solo quelli di chi ha acconsentito — possono essere trattati anche negli <b>Stati Uniti</b> da Google LLC. Lo stesso vale per i dati dei pixel di <b>Meta</b> e di <b>LinkedIn</b>, che le due società irlandesi possono trasferire alle rispettive case madri statunitensi, Meta Platforms Inc. e LinkedIn Corporation.</p>
         <p>Tutti e tre i trasferimenti si appoggiano alla <b>decisione di adeguatezza</b> adottata dalla Commissione europea il 10 luglio 2023 per l'<i>EU-U.S. Data Privacy Framework</i>, al quale Google LLC, Meta Platforms Inc. e LinkedIn Corporation hanno aderito, integrata dalle <b>clausole contrattuali tipo</b> previste nelle condizioni contrattuali di ciascun servizio e dalle misure supplementari dichiarate dai fornitori. Se non volete che accada basta rifiutare dal banner: rifiutando la statistica non parte il trasferimento verso Google, rifiutando il marketing non partono quelli verso Meta e LinkedIn.</p>
       </section>
 
       <section id="sicurezza">
         <h2>Come li proteggiamo</h2>
-        <p>Adottiamo misure tecniche e organizzative adeguate al rischio, ai sensi dell'articolo 32 del Regolamento. In particolare: il sito è raggiungibile <b>solo in HTTPS</b>, con reindirizzamento forzato e <i>HTTP Strict Transport Security</i>; i messaggi inviati dal modulo viaggiano cifrati e arrivano a una casella di posta protetta da autenticazione a più fattori; il sito non ha database né area di amministrazione, quindi non esiste un archivio online da violare; gli script di terze parti sono limitati a Cookiebot, Google Analytics e ai pixel di Meta e LinkedIn, e i loro sono i soli domini ammessi dalla <i>Content-Security-Policy</i>; gli accessi ai sistemi sono nominali e limitati alle persone autorizzate.</p>
+        <p>Adottiamo misure tecniche e organizzative adeguate al rischio, ai sensi dell'articolo 32 del Regolamento. In particolare: il sito è raggiungibile <b>solo in HTTPS</b>, con reindirizzamento forzato e <i>HTTP Strict Transport Security</i>; i messaggi inviati dal modulo viaggiano cifrati e arrivano a una casella di posta protetta da autenticazione a più fattori; il sito non ha area di amministrazione, e l'unico archivio online è quello delle scelte sui cookie, che non contiene dati identificativi; gli script di terze parti sono limitati a Google Analytics e ai pixel di Meta e LinkedIn, caricati solo dopo il consenso, e i loro sono i soli domini ammessi dalla <i>Content-Security-Policy</i>; gli accessi ai sistemi sono nominali e limitati alle persone autorizzate.</p>
         <p>Nessuna misura elimina del tutto il rischio. In caso di violazione dei dati personali che comporti un rischio elevato per i vostri diritti e libertà, vi informeremo senza ingiustificato ritardo, come prevede l'articolo 34 del Regolamento.</p>
       </section>
 
@@ -294,8 +232,8 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
       <section id="modifiche">
         <h2>Modifiche a questa informativa</h2>
         <p>Questa informativa può cambiare, per esempio se aggiungiamo un servizio o cambiamo fornitore. La versione pubblicata su questa pagina è sempre quella in vigore: in alto trovate il numero di versione e la data di decorrenza. Se le modifiche riguardassero le finalità o le basi giuridiche del trattamento, ve ne daremo conto in modo evidente prima che diventino efficaci.</p>
-        <p>Quando cambiano gli strumenti che installano cookie — com'è accaduto con l'aggiunta dei pixel di Meta e LinkedIn — Cookiebot considera superata la scelta fatta prima e vi ripropone il banner: nessuna categoria nuova parte sulla base di un consenso dato per altro.</p>
-        <p class="doc-meta"><span>Versione <b>2.2</b> — in vigore dal <b>5 agosto 2026</b>.</span> <span>Aggiunta la categoria marketing: pixel di Meta e Insight Tag di LinkedIn, attivi solo con il consenso.</span></p>
+        <p>Quando cambiano gli strumenti che installano cookie — com'è accaduto con l'aggiunta dei pixel di Meta e LinkedIn — la scelta fatta prima si considera superata e il banner vi viene riproposto: nessuna categoria nuova parte sulla base di un consenso dato per altro.</p>
+        <p class="doc-meta"><span>Versione <b>2.3</b> — in vigore dal <b>[DATA DA DEFINIRE]</b>.</span> <span>Il banner del consenso è ora un modulo nostro al posto di Cookiebot: tolta Usercentrics dai responsabili, prova del consenso conservata sul nostro hosting senza dati identificativi.</span></p>
       </section>
     </div>
   </div>
@@ -341,9 +279,8 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <div class="w foot-in">
     <span>&copy; 2026 MV Consulting S.r.l. &middot; Iscritta al Registro Imprese di Treviso&#8209;Belluno</span>
     <span><a href="/privacy-policy.html">Privacy &amp; Cookie Policy</a></span>
-    <span><button type="button" class="linkish" data-cookie-renew hidden>Preferenze cookie</button></span>
+    <span><button type="button" class="linkish" data-consenso-apri>Rivedi le tue scelte sui cookie</button></span>
   </div>
 </footer>
-<script src="/assets/js/consenso.js" defer></script>
 </body>
 </html>

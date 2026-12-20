@@ -1,0 +1,62 @@
+{
+  "sito": "www.mv-consulting.it",
+  "nome": "mv-consulting.it",
+  "versione": "2027-02",
+  "lingua": "it",
+  "endpoint": "/consenso.php",
+  "informativa": { "versione": "2.3", "url": "/privacy-policy.html#cookie", "classeTabella": "doc-table", "livelloTitoli": 4 },
+  "aspetto": { "tema": "scuro", "icona": true },
+  "testi": {
+    "it": {
+      "intro": "Usiamo cookie tecnici, necessari al sito. Con il vostro consenso usiamo anche {cosa}. Chiudere o rifiutare non limita il sito, e potete cambiare idea quando volete da «Rivedi le tue scelte sui cookie», in fondo a ogni pagina.",
+      "pref_intro": "Scegliete voi che cosa attivare: nessuna categoria facoltativa è selezionata finché non la scegliete.",
+      "cosa_statistiche": "Google Analytics per contare le visite",
+      "cosa_marketing": "i pixel di Meta e LinkedIn per misurare la pubblicità",
+      "cat_statistiche_desc": "Google Analytics conta visite e pagine viste in forma aggregata.",
+      "cat_marketing_desc": "I pixel di Meta e LinkedIn misurano gli annunci e permettono di mostrarli a chi ha visitato il sito.",
+      "informativa": "Informativa (sezione cookie)"
+    }
+  },
+  "categorie": {
+    "necessari": {
+      "servizi": [
+        { "nome": "Modulo consensi", "fornitore": "MV Consulting S.r.l.",
+          "finalita": "Ricorda la scelta fatta nel banner, compreso il rifiuto, così non ve la richiediamo a ogni pagina.",
+          "cookie": [{ "nome": "consenso", "durata": "6 mesi" }] }
+      ]
+    },
+    "statistiche": {
+      "servizi": [
+        { "nome": "Google Analytics 4", "fornitore": "Google Ireland Limited", "tipo": "ga4", "id": "G-XJX17YKC6D",
+          "finalita": "Statistiche aggregate sulle visite.",
+          "trasferimento": "Stati Uniti (Google LLC), EU-U.S. Data Privacy Framework",
+          "privacy": "https://policies.google.com/privacy",
+          "cookie": [
+            { "nome": "_ga", "durata": "2 anni", "finalita": "Identificativo casuale del browser, per distinguere una visita nuova da una di ritorno." },
+            { "nome": "_ga_*", "durata": "2 anni", "finalita": "Stato della sessione in corso per la proprietà di misurazione G-XJX17YKC6D." }
+          ] }
+      ]
+    },
+    "marketing": {
+      "servizi": [
+        { "nome": "Pixel di Meta", "fornitore": "Meta Platforms Ireland Limited", "tipo": "meta", "id": "2091002778460176",
+          "finalita": "Misura degli annunci su Facebook e Instagram.",
+          "trasferimento": "Stati Uniti (Meta Platforms Inc.), EU-U.S. Data Privacy Framework",
+          "privacy": "https://www.facebook.com/privacy/policy",
+          "cookie": [{ "nome": "_fbp", "durata": "3 mesi", "finalita": "Identificativo del browser che permette a Meta di collegare la visita a un annuncio o a un post." }] },
+        { "nome": "Insight Tag di LinkedIn", "fornitore": "LinkedIn Ireland Unlimited Company", "tipo": "linkedin", "id": "9453514",
+          "finalita": "Misura degli annunci su LinkedIn.",
+          "trasferimento": "Stati Uniti (LinkedIn Corporation), EU-U.S. Data Privacy Framework",
+          "privacy": "https://it.linkedin.com/legal/privacy-policy",
+          "cookie": [
+            { "nome": "bcookie", "durata": "1 anno", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Riconosce il browser." },
+            { "nome": "lidc", "durata": "1 giorno", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Instradamento delle richieste ai server di LinkedIn." },
+            { "nome": "li_gc", "durata": "6 mesi", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Memorizza le scelte sui cookie fatte su LinkedIn." },
+            { "nome": "li_sugr", "durata": "3 mesi", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Collega il browser a un eventuale account LinkedIn." },
+            { "nome": "UserMatchHistory", "durata": "30 giorni", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Sincronizzazione degli identificativi pubblicitari." },
+            { "nome": "AnalyticsSyncHistory", "durata": "30 giorni", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Data dell'ultima sincronizzazione con LinkedIn." }
+          ] }
+      ]
+    }
+  }
+}

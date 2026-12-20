@@ -450,15 +450,13 @@
   /* =======================================================================
      Consenso.
 
-     Il permesso lo gestisce Cookiebot, e gli strumenti li carica direttamente
-     l'HTML: i tag di Analytics, Meta e LinkedIn in testa alla pagina sono
-     marcati "type=text/plain data-cookieconsent=..." e Cookiebot li accende
-     solo per le categorie accettate. Qui non serve replicare quel meccanismo:
-     serve solo poter mandare qualche evento a chi e' gia' partito.
+     Il permesso lo gestisce il modulo del consenso (/assets/js/consenso.min.js,
+     configurato in /assets/consenso.json): carica Analytics, Meta e LinkedIn
+     solo per le categorie accettate, e window.gtag / window.fbq esistono solo
+     se il servizio e' partito. Qui serve solo poter mandare qualche evento a
+     chi e' gia' partito. La voce «Rivedi le tue scelte sui cookie» del piè di
+     pagina (data-consenso-apri) la gestisce il modulo stesso.
      ======================================================================= */
-
-  /* La voce «Preferenze cookie» del piè di pagina la gestisce consenso.js,
-     che serve anche alle pagine senza questo file. */
 
   /* Un evento solo, con lo stesso nome per tutti i servizi avviati:
      i pulsanti del sito lo chiamano senza sapere che cosa c'è sotto. */
