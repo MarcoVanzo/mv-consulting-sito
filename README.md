@@ -22,7 +22,10 @@ assets/css/style.css    tutto lo stile
 assets/js/main.js       animazione della hero, menu del telefono, rivelazioni allo scroll,
                         provenienza della visita, avvio degli strumenti su consenso,
                         invio del modulo
-assets/js/consenso.js   riapertura del banner Cookiebot (serve anche alle pagine interne)
+assets/js/consenso.min.js modulo del consenso (copia di una release di MarcoVanzo/plugin-cookie)
+assets/consenso.json    configurazione del consenso: strumenti, cookie, testi — da qui
+                        nascono anche banner e tabella dell'informativa
+consenso.php            registro delle scelte sui cookie (prova del consenso)
 assets/img/             logo (SVG), ritratto (JPG + WebP), og.jpg per le condivisioni
 tools/                  materiale di lavoro: modelli delle grafiche, immagini già
                         esportate per i post, marchi originali — non viene pubblicato
@@ -220,124 +223,66 @@ Le ancore utili come destinazione di un annuncio: `/#contatti` (il modulo),
 
 ### 3. Pixel e statistiche
 
-Sono attivi e configurati direttamente in testa alle pagine, non da JavaScript:
+Sono dichiarati in `assets/consenso.json` e li carica il modulo del consenso, solo dopo
+il consenso della loro categoria:
 
-| strumento | identificativo | categoria Cookiebot |
+| strumento | identificativo | categoria |
 |---|---|---|
-| Google Analytics 4 | `G-XJX17YKC6D` | `statistics` |
+| Google Analytics 4 | `G-XJX17YKC6D` | `statistiche` |
 | Meta Pixel | `2091002778460176` | `marketing` |
 | LinkedIn Insight Tag | `9453514` | `marketing` |
 
-Ogni tag e' marcato `type="text/plain" data-cookieconsent="..."`: Cookiebot lo accende
-solo per le categorie accettate. **Il blocco e' dichiarativo di proposito**, non affidato
-al solo `data-blockingmode="auto"`: se `consent.cookiebot.com` non risponde — capita con
-un adblocker — l'auto-blocking non entra in funzione, e un tag non marcato partirebbe
-comunque. Aggiungendone altri, vanno marcati allo stesso modo e i loro domini aggiunti
-alla CSP nel `.htaccess`.
+Nell'HTML non c'è nessun tag di terzi: prima del consenso gtag.js, fbevents.js e
+insight.min.js non vengono nemmeno scaricati (Google Consent Mode v2 in modalità base).
+Due eventi sono cablati in `main.js` e partono solo se lo strumento è già stato avviato:
+`contatto_cta` (clic su un richiamo al contatto, con la posizione) e `richiesta_inviata`
+(modulo spedito).
 
-Due eventi sono cablati in `main.js` e partono solo se lo strumento e' gia' stato
-avviato da Cookiebot: `contatto_cta` (clic su un richiamo al contatto, con la posizione)
-e `richiesta_inviata` (modulo spedito).
+## Cookie e consenso
 
-## Cookie e consenso: Cookiebot
-
-Il consenso è gestito da **Cookiebot**. Lo script sta in testa a `index.html`,
-`privacy-policy.html` e `404.html` e deve restare **il primo script della pagina**.
-
-### L'identificativo
-
-Il CBID è `abf0bc57-ae54-458d-bb39-ae97f9323b72`, cioè l'ID del gruppo di domini che si
-legge nell'indirizzo del pannello Cookiebot. Compare in quattro punti:
-
-```bash
-grep -rn "abf0bc57-ae54-458d-bb39-ae97f9323b72" -- *.html
-```
-
-Sono i tre tag `<script id="Cookiebot">` nelle pagine e il tag `CookieDeclaration` dentro
-`privacy-policy.html`, che disegna l'elenco dei cookie aggiornato in automatico.
-
-### Quello che si fa solo dal pannello
-
-Il codice qui dentro non basta: queste voci vivono su
-[admin.cookiebot.com](https://admin.cookiebot.com/) e vanno controllate una volta.
-Il sito sta nel gruppo di dominio **MV Consulting** (`abf0bc57-ae54-458d-bb39-ae97f9323b72`),
-che contiene anche `klubia.it`, `www.fusionteamvolley.it` e `www.mvsporttravel.com`:
-**il banner è uno solo per tutti e quattro**. Quello che si cambia qui si cambia anche là.
-
-| voce | come deve stare | perché | al 06/08/2026 |
-|---|---|---|---|
-| Modello del banner | con la scelta **per categoria**, non il solo «OK» | il consenso dev'essere specifico per finalità | a posto |
-| Pulsante di rifiuto | presente nel primo livello, non nascosto dietro «Personalizza» | rifiutare dev'essere facile quanto accettare | a posto: Rifiuta, Accetta selezionati, Accetta tutti |
-| Lingua | italiano, o rilevamento automatico | il tag passa già `data-culture="IT"` | a posto |
-| Nomi delle categorie | quelli standard, niente etichette vaghe | il Garante ha contestato «cookie di esperienza» a un'altra azienda | a posto |
-| Scansione | eseguita almeno una volta | senza, la tabella dell'informativa resta vuota | in corso, mai completata |
-
-La **scadenza del consenso** — per l'Italia la lettura prudente sono 6 mesi, non i 12 di
-default — nella nuova interfaccia di Cookiebot **non è più impostabile**: non sta in
-Configurazione (Design, Contenuto, Privacy), non sta in Impostazioni, non sta nella scheda
-del dominio. Finché non la riespongono, o si chiede all'assistenza o si tiene il default.
-
-L'icona flottante di Cookiebot in basso a sinistra («Mostra il pulsante privacy») è
-**accesa di proposito**, e si somma alla voce «Preferenze cookie» del piè di pagina: sono
-due strade per la stessa cosa. Spegnerla la toglierebbe anche agli altri tre siti del gruppo.
-
-I **colori** del banner non serve impostarli dal pannello: `assets/css/style.css` lo veste
-già con la palette del sito, in fondo al file. Quel blocco usa gli identificativi del DOM
-interno di Cookiebot (`#CybotCookiebotDialog…`), che possono cambiare con i loro
-aggiornamenti: se un giorno il banner torna chiaro, la causa è lì.
-
-Accetta e rifiuta hanno di proposito lo **stesso peso visivo**. Un pulsante pieno accanto a
-uno scarico è il modo classico di spingere verso il consenso, e le autorità lo contestano:
-se dal pannello si sceglie un tema che li differenzia, il CSS lo riporta pari.
-
-Resta fuori dal codice anche l'**accordo ex art. 28** con Usercentrics A/S, che è il
-responsabile del trattamento per la raccolta del consenso. L'informativa lo cita già.
-
-### Come sono bloccati gli strumenti
-
-Due cinture, non una.
-
-Il tag Cookiebot ha `data-blockingmode="auto"`: riscrive lui i tag `<script>` della
-pagina prima che partano. Perché funzioni, `script-src` nella CSP ha `'unsafe-inline'` —
-è il prezzo dell'auto-blocking, e la documentazione di Cookiebot avverte che i due non
-convivono bene.
-
-Per questo ogni tag di misurazione è **anche** marcato a mano:
+Il consenso è gestito da un modulo nostro, senza servizi esterni:
+[MarcoVanzo/plugin-cookie](https://github.com/MarcoVanzo/plugin-cookie). In ogni pagina
+c'è una sola riga in testa:
 
 ```html
-<script type="text/plain" data-cookieconsent="statistics" ...>
+<script src="/assets/js/consenso.min.js" data-config="/assets/consenso.json"></script>
 ```
 
-Non è ridondanza inutile. Se `consent.cookiebot.com` non risponde — un adblocker lo
-blocca spesso, e il loro CDN può essere lento — l'auto-blocking non entra mai in
-funzione, e un tag non marcato parte comunque, prima di qualunque consenso. Con la
-marcatura, un tag che non viene esplicitamente acceso resta `text/plain`, cioè testo
-inerte che il browser non esegue.
+- **Banner**: Rifiuta e Accetta identici, Personalizza per categoria; la X e Esc valgono
+  rifiuto. La scelta, anche il rifiuto, dura 6 mesi.
+- **Rivedi le tue scelte sui cookie**: ogni elemento con `data-consenso-apri` (piè di pagina,
+  informativa) e l'icona in basso a sinistra riaprono le preferenze. La revoca ricarica la
+  pagina senza gli strumenti e cancella `_ga`, `_ga_…`, `_fbp`.
+- **Informativa**: la tabella dei cookie in `privacy-policy.html` è generata dal modulo
+  dalla stessa configurazione (`data-consenso-tabella`), quindi non può divergere dal banner.
+- **Registro**: ogni scelta va a `consenso.php`, che salva id casuale, data, versioni,
+  scelte e azione nella tabella `consensi_cookie` (niente IP né user-agent) e cancella da
+  solo le righe oltre i 24 mesi. Credenziali in `config-consenso.php`, scritto dal deploy
+  dai secret `CONSENSO_DB_DSN`, `CONSENSO_DB_UTENTE`, `CONSENSO_DB_PASSWORD`.
 
-**Ogni script di terze parti che si aggiunge va marcato allo stesso modo**, e il suo
-dominio aggiunto alla CSP nel `.htaccess`. Vale anche per quelli incollati da un
-fornitore: il commento «basta l'auto-blocking» non regge alla prova dell'adblocker.
+### Aggiungere o togliere uno strumento
 
-### La voce «Preferenze cookie»
+1. Aggiornare `assets/consenso.json` (servizio, cookie, durate) e **cambiare `versione`**:
+   il banner si ripresenta a chi aveva già scelto.
+2. Aggiungere i domini alla CSP in `.htaccess`.
+3. Rivedere il testo di `privacy-policy.html` e aumentarne la versione.
 
-Sta nel piè di pagina di tutte le pagine e riapre il banner. La documentazione di
-Cookiebot suggerisce `href="javascript: Cookiebot.renew()"`, che però la CSP del sito
-blocca: l'aggancio è in `assets/js/consenso.js`, che cerca gli elementi con l'attributo
-`data-cookie-renew`. Se il CBID non è ancora stato inserito, la voce resta nascosta
-invece di non fare niente quando la si tocca.
+### Aggiornare il modulo
+
+Copiare `dist/consenso.min.js` dalla release voluta di `plugin-cookie` in
+`assets/js/consenso.min.js`, in una PR.
 
 ## Accessibilità e privacy
 
-- Cookie tecnici del banner Cookiebot e, solo con il consenso, due categorie
+- Cookie tecnico del consenso e, solo con il consenso, due categorie
   separate: **statistica** con Google Analytics 4 (proprietà `MV Consulting`, ID
   `G-XJX17YKC6D`) e **marketing** con il pixel di Meta (ID `2091002778460176`,
   portfolio `MV Consulting Srl`) e l'Insight Tag di LinkedIn (Partner ID `9453514`,
-  account `550280115`). Il banner è il primo script di ogni pagina e blocca da solo
-  gli script non consentiti.
+  account `550280115`). Il modulo del consenso carica gli strumenti
+  solo per le categorie accettate.
 - Le animazioni si disattivano da sole con `prefers-reduced-motion`.
-- La `Content-Security-Policy` in `.htaccess` ammette solo Cookiebot, Google
-  Analytics, Meta e LinkedIn: aggiungendo altri script di terze parti va aggiornata,
-  altrimenti verranno bloccati.
-- Aggiungendo o togliendo uno strumento vanno rifatti tre passaggi insieme: la CSP,
-  l'informativa in `privacy-policy.html` e la riscansione del sito su Cookiebot, che
-  rigenera la dichiarazione dei cookie e ripropone il banner a chi aveva già scelto.
+- La `Content-Security-Policy` in `.htaccess` ammette solo Google Analytics, Meta e
+  LinkedIn, senza `'unsafe-inline'` sugli script: aggiungendo altri script di terze parti
+  va aggiornata, altrimenti verranno bloccati.
+- Aggiungendo o togliendo uno strumento vanno rifatti insieme i passaggi della sezione
+  «Aggiungere o togliere uno strumento».

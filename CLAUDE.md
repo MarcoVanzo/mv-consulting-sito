@@ -10,20 +10,21 @@ deploy, verifiche dopo la pubblicazione. Questo file dice come lavorare nel repo
 
 ## Regole che non si violano
 
-- **Solo quattro domini esterni.** La `Content-Security-Policy` in `.htaccess` ammette
-  Cookiebot, Google Analytics, il pixel di Meta e l'Insight Tag di LinkedIn, e blocca
-  tutto il resto: niente font Google, niente CDN, nessun altro script. Se una modifica
-  ne introduce uno, o si cambia la CSP consapevolmente o la risorsa viene bloccata dal
-  browser.
-- **I cookie non tecnici partono solo col consenso.** Il banner Cookiebot è il primo
-  script di ogni pagina e blocca Google Analytics finché il visitatore non accetta.
-  I due pixel sono marcati `type="text/plain" data-cookieconsent="marketing"`: restano
-  inerti finché non arriva il consenso della categoria marketing, che è separata da
-  quella statistica. I frammenti `<noscript>` con l'immagine, che Meta e LinkedIn
-  includono nei loro snippet, sono volutamente omessi: partirebbero senza consenso.
-  Aggiungendo altri strumenti vanno aggiornati la CSP, la cookie policy e il banner.
+- **Solo tre domini esterni.** La `Content-Security-Policy` in `.htaccess` ammette
+  Google Analytics, il pixel di Meta e l'Insight Tag di LinkedIn, e blocca tutto il
+  resto: niente font Google, niente CDN, nessun altro script, e niente `'unsafe-inline'`
+  sugli script (l'unico script in linea è ammesso col suo hash). Se una modifica
+  introduce una risorsa esterna, o si cambia la CSP consapevolmente o il browser la blocca.
+- **I cookie non tecnici partono solo col consenso.** Il consenso lo gestisce il
+  modulo interno `assets/js/consenso.min.js` (copia di una release di
+  `MarcoVanzo/plugin-cookie`, non si modifica qui), configurato in `assets/consenso.json`:
+  è lui a caricare Analytics, Meta e LinkedIn, solo per le categorie accettate. Nell'HTML
+  non va mai aggiunto un tag di terzi. Aggiungendo o togliendo uno strumento si
+  aggiornano `assets/consenso.json` (cambiando `versione`), la CSP e il testo
+  dell'informativa: la tabella dei cookie si rigenera da sola dalla configurazione.
 - **Nessun passaggio di build.** Niente npm, niente bundler, niente preprocessori: lo
-  stile sta tutto in `assets/css/style.css`, gli script in `assets/js/main.js`.
+  stile sta tutto in `assets/css/style.css`, gli script in `assets/js/main.js` (più il
+  modulo del consenso, che arriva già compilato).
 - **Le animazioni rispettano `prefers-reduced-motion`.** Ogni nuova animazione va messa
   dentro la stessa media query delle altre.
 - **Testi in italiano**, tono del sito: sobrio, in seconda persona, senza superlativi.

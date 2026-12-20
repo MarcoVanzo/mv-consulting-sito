@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Consenso cookie: deve restare il primo script della pagina, blocca gli altri finché non c'è il consenso -->
-<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="abf0bc57-ae54-458d-bb39-ae97f9323b72" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Consenso cookie: modulo interno (github.com/MarcoVanzo/plugin-cookie), configurato in /assets/consenso.json.
+     Carica Google Analytics, il pixel di Meta e l'Insight Tag di LinkedIn solo dopo il consenso della categoria. -->
+<script src="/assets/js/consenso.min.js" data-config="/assets/consenso.json"></script>
 <!-- Rete di sicurezza per le animazioni: la classe "js" abilita lo stato nascosto
      di .rv, che main.js poi rivela. Se tre secondi dopo che la pagina è davvero
      sotto gli occhi non è stato rivelato niente — script bloccato, errore, o un
      IntersectionObserver che non è mai scattato — la classe se ne va e il
-     contenuto compare comunque. La pagina non deve mai restare vuota.
-     data-cookieconsent="ignore": non tocca cookie, non va bloccato. -->
-<script data-cookieconsent="ignore">
+     contenuto compare comunque. La pagina non deve mai restare vuota. -->
+<script>
   (function(){
     var d = document.documentElement;
     d.className += " js";
@@ -25,41 +25,6 @@
     document.addEventListener("visibilitychange", controlla);
     controlla();
   })();
-</script>
-<!-- Google Analytics 4: statistiche. Marcato come Meta e LinkedIn, non affidato al solo auto-blocking (perché, nel README). -->
-<script type="text/plain" data-cookieconsent="statistics" async src="https://www.googletagmanager.com/gtag/js?id=G-XJX17YKC6D"></script>
-<script type="text/plain" data-cookieconsent="statistics">
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-XJX17YKC6D');
-</script>
-<!-- Pixel di Meta: marketing, parte solo con il consenso -->
-<script type="text/plain" data-cookieconsent="marketing">
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2091002778460176');
-fbq('track', 'PageView');
-</script>
-<!-- Insight Tag di LinkedIn: marketing, parte solo con il consenso -->
-<script type="text/plain" data-cookieconsent="marketing">
-_linkedin_partner_id = "9453514";
-window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
-window._linkedin_data_partner_ids.push(_linkedin_partner_id);
-(function(l) {
-if (!l){window.lintrk = function(a,b){window.lintrk.q.push([a,b])};
-window.lintrk.q=[]}
-var s = document.getElementsByTagName("script")[0];
-var b = document.createElement("script");
-b.type = "text/javascript";b.async = true;
-b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
-s.parentNode.insertBefore(b, s);})(window.lintrk);
 </script>
 <title>MV Consulting - sistemi con intelligenza artificiale, software su misura, DPO e NIS 2</title>
 <meta name="description" content="Sistemi che usano l'intelligenza artificiale dentro i processi dell'azienda, software su misura, DPO e NIS 2. Li costruiamo, li rendiamo conformi e insegniamo a usarli.">
@@ -925,7 +890,7 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <div class="w foot-in">
     <span>&copy; <span id="anno">2026</span> MV Consulting S.r.l. &middot; Iscritta al Registro Imprese di Treviso&#8209;Belluno</span>
     <span><a href="/privacy-policy.html">Privacy &amp; Cookie Policy</a></span>
-    <span><button type="button" class="linkish" data-cookie-renew hidden>Preferenze cookie</button></span>
+    <span><button type="button" class="linkish" data-consenso-apri>Rivedi le tue scelte sui cookie</button></span>
   </div>
 </footer>
 
@@ -935,7 +900,6 @@ s.parentNode.insertBefore(b, s);})(window.lintrk);
   <a class="btn" href="#contatti" data-cta="barra">Parliamone <span class="arw">→</span></a>
 </div>
 
-<script src="/assets/js/consenso.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
