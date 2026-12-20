@@ -416,7 +416,9 @@ jobs:
           # script all'indirizzo esatto che vi compare, quello versionato —
           # perché è lì che la cache di Aruba può servire una copia sbagliata.
           esito_cache=0
-          for u in $(grep -ohE '/assets/[^"]+\.(css|js)(\?[^"]*)?' /tmp/home.html | sort -u); do
+          # Solo negli attributi src/href: nel testo (es. il commento che cita
+          # /assets/consenso.json) la regex trovava un «/assets/consenso.js» inesistente.
+          for u in $(grep -ohE '(src|href)="/assets/[^"]+\.(css|js)(\?[^"]*)?"' /tmp/home.html | sed -E 's/^(src|href)="//; s/"$//' | sort -u); do
             atteso=$(wc -c < ".${u%%\?*}")
             servito=$(curl -s --max-time 30 "https://www.mv-consulting.it$u" | wc -c)
             echo "$u -> $servito byte (attesi $atteso)"
