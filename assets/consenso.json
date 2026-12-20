@@ -8,7 +8,7 @@
   "aspetto": { "tema": "scuro", "icona": true },
   "testi": {
     "it": {
-      "intro": "Usiamo cookie tecnici, necessari al sito. Con il vostro consenso usiamo anche {cosa}. Chiudere o rifiutare non limita il sito, e potete cambiare idea quando volete da «Rivedi le tue scelte sui cookie», in fondo a ogni pagina.",
+      "intro": "Usiamo cookie tecnici, necessari al sito. Con il vostro consenso usiamo anche {cosa}. Chiudendo con la X o rifiutando restano attivi solo i cookie tecnici e il sito funziona lo stesso; potete cambiare idea quando volete da «Rivedi le tue scelte sui cookie», in fondo a ogni pagina.",
       "pref_intro": "Scegliete voi che cosa attivare: nessuna categoria facoltativa è selezionata finché non la scegliete.",
       "cosa_statistiche": "Google Analytics per contare le visite",
       "cosa_marketing": "i pixel di Meta e LinkedIn per misurare la pubblicità",
