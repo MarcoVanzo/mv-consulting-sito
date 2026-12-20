@@ -1,7 +1,9 @@
 <?php
 /**
  * Registro dei consensi cookie: riceve la scelta dal modulo (POST JSON) e la salva.
- * Risponde 204 senza corpo e senza cookie. Non salva IP né user-agent.
+ * Risponde 204 senza corpo. Non salva IP né user-agent. Riscrive il cookie tecnico della scelta
+ * («consenso», stesso valore scritto dal modulo): Safari tronca a 7 giorni i cookie scritti da
+ * JavaScript, non quelli del server, e il Garante chiede di non ripetere la domanda prima di 6 mesi.
  *
  * Configurazione (vedi consenso.config.example.php) cercata in quest'ordine:
  * variabile CONSENSO_CONFIG, questa cartella, cartella superiore; nomi consenso.config.php
@@ -148,6 +150,32 @@ if ($pronta) {
     }
 } else {
     error_log('[consenso] cartella del limite non scrivibile: ' . $cartella);
+}
+
+// Cookie della scelta dal server: solo se coerente con i campi appena validati.
+$ck = $d['cookie'] ?? null;
+if (is_array($ck) && is_string($ck['valore'] ?? null) && is_string($ck['nome'] ?? null)
+    && preg_match('/^[A-Za-z0-9_-]{1,40}$/', $ck['nome'])
+    && preg_match('/^2\.([0-9a-f]{32})\.([A-Za-z0-9_-]{1,40})\.([0-9a-z]{1,10})\.s([01])m([01])$/', $ck['valore'], $m)
+    && $m[1] === $d['id'] && $m[2] === $d['versione']
+    && $m[4] === (string) (int) $d['statistiche'] && $m[5] === (string) (int) $d['marketing']) {
+    $istante = (int) base_convert($m[3], 36, 10);
+    $residuo = 182 * 86400 - (time() - $istante);
+    // Istante plausibile (fino a un giorno di scarto d'orologio) e scelta non scaduta.
+    if ($istante <= time() + 86400 && $residuo > 0) {
+        $dominio = (string) ($ck['dominio'] ?? '');
+        $opzioni = [
+            'expires' => time() + min($residuo, 182 * 86400),
+            'path' => '/',
+            'secure' => strncmp($origine, 'https://', 8) === 0,
+            'httponly' => false, // il modulo lo legge
+            'samesite' => 'Lax',
+        ];
+        if (preg_match('/^\.?[a-z0-9-]+(\.[a-z0-9-]+)+$/i', $dominio)) {
+            $opzioni['domain'] = $dominio;
+        }
+        setcookie($ck['nome'], $ck['valore'], $opzioni);
+    }
 }
 
 try {
