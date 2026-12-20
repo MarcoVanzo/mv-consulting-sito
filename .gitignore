@@ -16,3 +16,4 @@ config-smtp.php
 
 # Le credenziali del registro dei consensi: le scrive il deploy dai secret CONSENSO_*.
 config-consenso.php
+consenso_limiti/

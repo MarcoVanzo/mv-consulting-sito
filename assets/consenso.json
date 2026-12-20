@@ -43,12 +43,16 @@
           "finalita": "Misura degli annunci su Facebook e Instagram.",
           "trasferimento": "Stati Uniti (Meta Platforms Inc.), EU-U.S. Data Privacy Framework",
           "privacy": "https://www.facebook.com/privacy/policy",
-          "cookie": [{ "nome": "_fbp", "durata": "3 mesi", "finalita": "Identificativo del browser che permette a Meta di collegare la visita a un annuncio o a un post." }] },
+          "cookie": [
+            { "nome": "_fbp", "durata": "3 mesi", "finalita": "Identificativo del browser che permette a Meta di collegare la visita a un annuncio o a un post." },
+            { "nome": "_fbc", "durata": "3 mesi", "finalita": "Solo se si arriva da un annuncio di Meta: ricorda da quale clic." }
+          ] },
         { "nome": "Insight Tag di LinkedIn", "fornitore": "LinkedIn Ireland Unlimited Company", "tipo": "linkedin", "id": "9453514",
           "finalita": "Misura degli annunci su LinkedIn.",
           "trasferimento": "Stati Uniti (LinkedIn Corporation), EU-U.S. Data Privacy Framework",
           "privacy": "https://it.linkedin.com/legal/privacy-policy",
           "cookie": [
+            { "nome": "li_fat_id", "durata": "30 giorni", "finalita": "Solo se si arriva da un annuncio di LinkedIn: ricorda da quale clic." },
             { "nome": "bcookie", "durata": "1 anno", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Riconosce il browser." },
             { "nome": "lidc", "durata": "1 giorno", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Instradamento delle richieste ai server di LinkedIn." },
             { "nome": "li_gc", "durata": "6 mesi", "terzaParte": true, "dominio": "linkedin.com", "finalita": "Memorizza le scelte sui cookie fatte su LinkedIn." },
