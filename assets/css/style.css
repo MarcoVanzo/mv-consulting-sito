@@ -532,15 +532,13 @@ footer .foot-in{
 
 /* ---------- banner del consenso (modulo interno, /assets/js/consenso.min.js) ----------
    Il modulo porta il suo stile; qui lo si veste con i colori del sito. Accetta e
-   rifiuta restano identici fra loro di proposito: un pulsante pieno accanto a uno
+   rifiuta restano identici fra loro (neutri) di proposito: un pulsante pieno accanto a uno
    scarico è il classico modo di spingere verso il consenso, e le autorità lo contestano. */
 .consenso{
-  --consenso-sfondo:var(--panel); --consenso-testo:var(--text); --consenso-tenue:var(--dim);
+  --consenso-sfondo:var(--panel); --consenso-testo:var(--text); --consenso-nota:var(--dim);
   --consenso-bordo:var(--edge2); --consenso-accento:var(--brand); --consenso-testo-accento:#0b1116;
   font-family:var(--font);
 }
-/* sul fondo scuro l'ombra nera non si vede: un filo chiaro stacca la card dalla pagina */
-.consenso-card{box-shadow:0 0 0 1px rgba(255,255,255,.05), 0 18px 50px rgba(0,0,0,.6);}
 .consenso-icona{background:var(--panel); color:var(--text); border-color:var(--edge);}
 /* sul telefono l'icona sale sopra la barra fissa «Parliamone» */
 @media (max-width:820px){.consenso-icona{--consenso-icona-basso:calc(84px + env(safe-area-inset-bottom,0px));}}
