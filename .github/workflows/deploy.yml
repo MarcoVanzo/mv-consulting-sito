@@ -383,9 +383,9 @@ jobs:
             case "$c" in 403|404) ;; *) echo "::error::$p risponde $c: deve essere irraggiungibile"; exit 1 ;; esac
           done
 
-          # Né la cartella .git né /Savino devono rispondere. Con il
+          # Né la cartella .git né i percorsi dismessi devono rispondere. Con il
           # parametro si interroga l'origine e non la cache di Aruba.
-          for p in /.git/HEAD /.git/config /.git/index /Savino/; do
+          for p in /.git/HEAD /.git/config /.git/index /Savino/ /savino/; do
             c=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' "https://www.mv-consulting.it$p?deploy=${GITHUB_RUN_ID}")
             echo "$p -> $c"
             case "$c" in 403|404) ;; *) echo "::error::$p risponde $c: deve essere irraggiungibile, controllare .htaccess"; exit 1 ;; esac
