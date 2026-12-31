@@ -31,7 +31,11 @@ jobs:
     # gruppo deploy-produzione per ore
     timeout-minutes: 20
     steps:
+      # Senza credenziali salvate: di norma il checkout scrive il token in
+      # .git/config, e nessun passo successivo ne ha bisogno.
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       # Gli stessi controlli della PR: un push diretto su main non ci passa.
       - name: Controlli del repository
@@ -193,6 +197,10 @@ jobs:
           # utente e password: i dati sono file pubblici del sito, che il
           # visitatore scaricherà comunque in chiaro dal browser. Fa eccezione
           # config-smtp.php, che ha un passaggio suo qui sotto.
+          #
+          # .git/ va esclusa per conto suo: in lftp il glob `.git*` prende
+          # .gitignore ma non le cartelle, che confronta con la barra finale.
+          # Fino a dicembre 2026 la cartella finiva online.
           mirror() {
             lftp -c "
               set cmd:trace off;
@@ -206,6 +214,7 @@ jobs:
               open -u '$FTP_USER' --env-password '$FTP_HOST';
               mirror --reverse --parallel=1 $* $PULIZIA \
                 --exclude-glob .git* \
+                --exclude '^\.git/' \
                 --exclude .github/ \
                 --exclude '^ERP/' \
                 --exclude '^\.well-known/' \
@@ -302,14 +311,15 @@ jobs:
           # nella password romperebbe il login
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_DIR: ${{ vars.FTP_DIR || '/' }}
-          RESIDUI: chi-siamo contatti servizi partner privacy-policy cookie-policy privacy diagnostica-smtp.php
+          RESIDUI: chi-siamo contatti servizi partner privacy-policy cookie-policy privacy diagnostica-smtp.php .git
         run: |
           for cartella in $RESIDUI; do
             echo "--- $cartella"
             # Se un giorno una di queste cartelle tornasse a esistere davvero
             # nel repository, il deploy la caricherebbe e questo passo la
             # cancellerebbe subito dopo: si tocca solo ciò che qui non c'è.
-            if [ -e "$cartella" ]; then echo "  (esiste nel repository, non si tocca)"; continue; fi
+            # Fa eccezione .git: qui c'è sempre, ma il caricamento la esclude.
+            if [ "$cartella" != .git ] && [ -e "$cartella" ]; then echo "  (esiste nel repository, non si tocca)"; continue; fi
             lftp -c "
               set cmd:trace off;
               set ftp:ssl-allow true;
@@ -371,6 +381,14 @@ jobs:
             c=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' "https://www.mv-consulting.it$p")
             echo "$p -> $c"
             case "$c" in 403|404) ;; *) echo "::error::$p risponde $c: deve essere irraggiungibile"; exit 1 ;; esac
+          done
+
+          # La cartella .git non deve uscire. Con il parametro si interroga
+          # l'origine e non la cache di Aruba.
+          for p in /.git/HEAD /.git/config /.git/index; do
+            c=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' "https://www.mv-consulting.it$p?deploy=${GITHUB_RUN_ID}")
+            echo "$p -> $c"
+            case "$c" in 403|404) ;; *) echo "::error::$p risponde $c: la cartella .git è pubblica"; exit 1 ;; esac
           done
 
           for p in /assets/css/style.css /assets/js/main.js /privacy-policy.html; do
