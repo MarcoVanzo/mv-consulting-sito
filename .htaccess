@@ -48,9 +48,8 @@ RedirectMatch 404 ^/(config-smtp\.php|config-smtp\.esempio\.php|invio-smtp\.php|
 # Nessuna cartella .git, a qualunque livello: dentro ci sono la storia del
 # repository e, se arriva da un runner, il token usato per scaricarlo.
 RedirectMatch 404 ^/(.*/)?\.git(/|$)
-# Percorsi non più in uso. /savino, minuscolo, deve continuare a rispondere.
-RedirectMatch 404 ^/Savino(/|$)
-RedirectMatch 404 ^/savino/(.*/)?[^/]+\.(sql|zip)$
+# Percorsi non più in uso.
+RedirectMatch 404 ^/[Ss]avino(/|$)
 
 # --- Pagina di errore -------------------------------------------------------
 ErrorDocument 404 /404.html
