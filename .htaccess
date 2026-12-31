@@ -45,6 +45,9 @@ RedirectMatch 410 ^/(wp-admin|wp-login\.php|wp-json|xmlrpc\.php|wp-content|wp-in
 # config-consenso.php ha le credenziali del database del registro dei consensi e
 # consenso_limiti/ i contatori anti-abuso di consenso.php: stesso discorso.
 RedirectMatch 404 ^/(config-smtp\.php|config-smtp\.esempio\.php|invio-smtp\.php|config-consenso\.php|consenso\.config\.php|consenso_limiti(/.*)?)$
+# Nessuna cartella .git, a qualunque livello: dentro ci sono la storia del
+# repository e, se arriva da un runner, il token usato per scaricarlo.
+RedirectMatch 404 ^/(.*/)?\.git(/|$)
 
 # --- Pagina di errore -------------------------------------------------------
 ErrorDocument 404 /404.html
